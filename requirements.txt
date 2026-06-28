@@ -1,0 +1,9 @@
+flask
+flask-cors
+gdown
+torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+safetensors
+openai
+gunicorn
+cryptography

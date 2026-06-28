@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أناه | التحليل الشعوري</title>
+  <link rel="icon" type="image/png" href="images/anah.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    /* تنسيق قسم المراجع العلمية لضمان ظهوره بشكل فخم */
+    .references-section {
+      margin-top: 40px;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      clear: both;
+    }
+    .ref-title {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .ref-item {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 12px;
+      border-right: 4px solid #b2d8d8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+    .ref-item strong {
+      display: block;
+      color: #2d3436;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+    .ref-item span {
+      color: #636e72;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body class="page-analyze has-animated-bg">
+
+  <div class="bg-blobs">
+    <div class="blob mint"></div>
+    <div class="blob peach"></div>
+    <div class="blob purple"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell">
+      <nav class="nav">
+        <a href="home.html" class="brand">
+          <img src="images/anah.jpeg" alt="anah logo" class="brand-icon" />
+          <span>أناه</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="home.html" class="anim-underline">الرئيسية</a></li>
+          <li><a href="journal.html" class="anim-underline">اليوميات</a></li>
+          <li><a href="analyze.html" class="active anim-underline">تحليل المزاج</a></li>
+        </ul>
+        <a id="authButton" href="SignOrLogin.html" class="pill-button pill-ghost">تسجيل / دخول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="analyze-main shell">
+    <div class="analyze-container">
+
+      <section class="analyze-header-top">
+        <div>
+          <p class="eyebrow fade-up">لوحة التحكم الذكية</p>
+          <h1 class="analyze-title fade-up">التحليل الشعوري </h1>
+          <p class="analyze-lead type-soft fade-up" id="analysisLead">
+            نجمع لك البيانات من مذكراتك واختياراتك اليومية لنقدم لك رؤية شاملة لاتزانك العاطفي.
+          </p>
+        </div>
+        <div class="analyze-header-meta">
+          <span class="an-meta-chip" id="analysisRange">آخر ٩٠ يوم</span>
+        </div>
+      </section>
+
+      <div class="an-chip-group fade-up" style="margin-bottom:25px; display: flex; gap: 10px;">
+        <button class="pill-button pill-ghost an-chip" data-range="7">آخر ٧ أيام</button>
+        <button class="pill-button pill-ghost an-chip" data-range="30">آخر ٣٠ يوم</button>
+        <button class="pill-button pill-primary an-chip is-active" data-range="90">آخر ٩٠ يوم</button>
+      </div>
+
+      <section class="an-grid slide-right">
+        
+        <div class="an-right-col">
+          
+          <section class="an-card">
+            <h2 id="topMoodsTitle">المشاعر الأكثر ظهوراً</h2>
+            <div class="an-metrics" id="topMoods"></div>
+          </section>
+
+          <section class="an-card" id="recommendationCard">
+            <h2>توصيات مدعومة بالبيانات</h2>
+            <p class="an-subtext">بناءً على حالتك النفسية الأخيرة ونمط مشاعرك المدمج.</p>
+            <p class="an-subtext" id="recWeekNote"></p>
+            
+            <div id="anah-recommendations-container"></div>
+          </section>
+
+        </div>
+
+        <div class="an-left-col">
+          <section class="an-card an-card--primary">
+            <h2 id="chartTitle">مخطط الاستقرار الشعوري</h2>
+            <p class="an-subtext" id="chartSubtext">
+              يوضح التوزيع النسبي لمشاعرك بناءً على تحليل أناه الذكي وتفاعلاتك المسجلة.
+            </p>
+            <div class="an-chart-wrap" style="margin-top: 20px;">
+              <canvas id="moodChart"></canvas>
+            </div>
+          </section>
+        </div>
+
+      </section>
+
+      <div class="references-section">
+          <h3 class="ref-title">المراجع العلمية للتوصيات</h3>
+          <div class="ref-grid">
+              <div class="ref-item">
+                  <strong>الإسعاف النفسي الأولي (PFA):</strong>
+                  <span>منظمة الصحة العالمية (WHO) - دليل الممارسين الميدانيين.</span>
+              </div>
+              <div class="ref-item">
+                  <strong>العلاج السلوكي المعرفي (CBT):</strong>
+                  <span>Beck, J. S. (2020). أساسيات العلاج المعرفي السلوكي وما بعده.</span>
+              </div>
+              <div class="ref-item">
+                  <strong>تقنيات التجذر (Grounding):</strong>
+                  <span>Linehan, M. M. (2014). دليل تدريب مهارات DBT.</span>
+              </div>
+              <div class="ref-item">
+                  <strong>الكتابة التعبيرية:</strong>
+                  <span>Pennebaker, J. W. تحسين الصحة من خلال التدوين.</span>
+              </div>
+          </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div class="footer-left">
+        <a href="home.html" class="brand">
+          <img src="images/anah.jpeg" alt="anah logo" class="brand-icon" />
+          <span>أناه</span>
+        </a>
+        <span class="footer-copy"> © <span id="year">2026</span> أناه </span>
+      </div>
+      <nav class="footer-links">
+        <a href="#about">عن أناه</a>
+        <span class="footer-dot">·</span>
+        <a href="team.html">فريق أناه</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="utils.js"></script>
+  <script src="home.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="analyze.js?v=nified-final"></script>
+
+  <div class="chatbot-wrapper">
+    <button class="chatbot-btn" id="chatbotBtn">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Chatbot" class="chatbot-icon-img" />
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-header-inner">
+          <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" class="chat-header-avatar" />
+          <span>مساعد أناه الذكي</span>
+        </div>
+        <button id="closeChat" class="chat-close-btn">×</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-msg">مرحباً بك 🤍.. أنا هنا لأسمعك، كيف كان يومك؟</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="userMsgInput" placeholder="اكتب شعورك هنا..." />
+        <button id="sendMsgBtn">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    firebase.auth().onAuthStateChanged(user => {
+      if (!user) {
+        window.location.href = "SignOrLogin.html";
+      }
+    });
+  </script>
+
+</body>
+</html>

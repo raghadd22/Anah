@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>أناه | تسجيل الدخول أو إنشاء حساب</title>
+
+    <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="mobile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="page-auth has-animated-bg">
+    <div class="bg-blobs">
+      <div class="blob mint"></div>
+      <div class="blob peach"></div>
+      <div class="blob purple"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="shell">
+        <nav class="nav">
+          <a href="index.html" class="brand">
+            <img src="images/anah.jpeg" alt="anah logo" class="brand-icon" />
+            <span>أناه</span>
+          </a>
+
+          <ul class="nav-links">
+            <li>
+              <a href="index.html#about" class="anim-underline">عن أناه</a>
+            </li>
+            <li>
+              <a href="index.html#features" class="anim-underline">المزايا</a>
+            </li>
+            <li>
+              <a href="index.html#flow" class="anim-underline">كيف يعمل</a>
+            </li>
+            <li>
+              <a href="team.html" class="anim-underline">فريق أناه</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-split">
+      <div class="auth-image-panel slide-right">
+        <div class="image-inner">
+          <img src="images/img3.gif" alt="Emotional Space" />
+          <div class="image-overlay-text">
+            <h3>مساحتك الهادئة</h3>
+            <p>دوّن مشاعرك وتعرّف على نفسك أكثر.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="auth-panel-wrapper slide-right">
+        <div class="auth-card dark-glass-card anim-glass-in">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-target="login-panel" type="button">
+              تسجيل الدخول
+            </button>
+            <button class="auth-tab" data-target="signup-panel" type="button">
+              إنشاء حساب
+            </button>
+          </div>
+
+          <!-- Google Account Sign-In -->
+          <button
+            id="googleLoginBtn"
+            type="button"
+            class="auth-btn-main"
+            style="margin-bottom: 14px;"
+          >
+            المتابعة باستخدام حساب Google
+          </button>
+
+          <div
+            style="display:flex;align-items:center;gap:10px;margin:10px 0 18px;color:#777;font-size:.85rem;"
+          >
+            <span style="height:1px;background:rgba(0,0,0,.12);flex:1;"></span>
+            <span>أو باستخدام Gmail وكلمة مرور</span>
+            <span style="height:1px;background:rgba(0,0,0,.12);flex:1;"></span>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="login-panel" class="auth-panel active" novalidate>
+            <h1 class="auth-title">مرحبًا بعودتك</h1>
+            <p class="auth-sub">استخدمي حساب Gmail للمتابعة.</p>
+
+            <div class="field">
+              <label for="login-email">البريد الإلكتروني</label>
+              <div class="input">
+                <input
+                  id="login-email"
+                  type="email"
+                  placeholder="name@gmail.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="login-password">كلمة المرور</label>
+              <div class="input">
+                <input
+                  id="login-password"
+                  type="password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                  required
+                />
+                <button class="peek" type="button" aria-label="إظهار كلمة المرور">
+                  <img
+                    src="images/eyebrow.png"
+                    class="peek-icon"
+                    alt="إظهار كلمة المرور"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <div class="row between">
+              <label class="tick">
+                <input type="checkbox" id="remember-me" />
+                تذكّرني
+              </label>
+              <a class="link" href="#" id="forgot-password-link">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button id="loginSubmitBtn" type="submit" class="auth-btn-main">
+              دخول
+            </button>
+
+            <p class="auth-switch">
+              ليس لديك حساب؟
+              <button class="swap-btn" data-swap="signup" type="button">
+                إنشاء حساب
+              </button>
+            </p>
+          </form>
+
+          <!-- SIGNUP FORM -->
+          <form id="signup-panel" class="auth-panel" novalidate>
+            <h1 class="auth-title">إنشاء حساب جديد</h1>
+            <p class="auth-sub">يُسمح فقط ببريد Gmail.</p>
+
+            <div class="field">
+              <label for="signup-name">الاسم الكامل</label>
+              <div class="input">
+                <input
+                  id="signup-name"
+                  type="text"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-email">البريد الإلكتروني</label>
+              <div class="input">
+                <input
+                  id="signup-email"
+                  type="email"
+                  placeholder="name@gmail.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-password">كلمة المرور</label>
+              <div class="input">
+                <input
+                  id="signup-password"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button class="peek" type="button" aria-label="إظهار كلمة المرور">
+                  <img
+                    src="images/eyebrow.png"
+                    class="peek-icon"
+                    alt="إظهار كلمة المرور"
+                  />
+                </button>
+              </div>
+
+              <div class="password-strength" id="signup-strength">
+                <span class="pw-label">
+                  قوة كلمة المرور:
+                  <span id="signup-strength-text">—</span>
+                </span>
+                <div class="pw-bar">
+                  <span class="pw-bar-fill"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="signup-password-confirm">تأكيد كلمة المرور</label>
+              <div class="input">
+                <input
+                  id="signup-password-confirm"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                />
+                <button class="peek" type="button" aria-label="إظهار كلمة المرور">
+                  <img
+                    src="images/eyebrow.png"
+                    class="peek-icon"
+                    alt="إظهار كلمة المرور"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <button id="signupSubmitBtn" type="submit" class="auth-btn-main">
+              إنشاء حساب
+            </button>
+
+            <p class="auth-switch">
+              لديك حساب؟
+              <button class="swap-btn" data-swap="login" type="button">
+                تسجيل الدخول
+              </button>
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Error Modal -->
+    <div id="authErrorModal" class="journal-modal" hidden>
+      <div class="journal-modal-dialog dialog-centered">
+        <div class="modal-icon">
+          <img src="images/error.png" alt="تنبيه" class="modal-icon-img" />
+        </div>
+        <h3 class="modal-title">تنبيه</h3>
+        <p
+          class="modal-body"
+          id="authErrorMessage"
+          style="margin-bottom: 20px; color: #555;"
+        >
+          بيانات الدخول غير صحيحة.
+        </p>
+        <button
+          id="closeAuthError"
+          class="pill-button pill-primary full-width"
+          style="background: #ff6b6b; color: white; box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);"
+        >
+          حاول مرة أخرى
+        </button>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="journal-modal" hidden>
+      <div class="journal-modal-dialog dialog-centered" style="max-width: 380px;">
+        <div class="modal-icon" style="font-size: 3rem; margin-bottom: 10px;">
+          🎉
+        </div>
+
+        <h3 class="modal-title">تمت العملية بنجاح!</h3>
+
+        <p class="modal-body" style="margin-bottom: 20px; color: #555;">
+          تم إنشاء حسابك بنجاح. يمكنك الآن تسجيل الدخول والبدء في رحلتك.
+        </p>
+
+        <button id="closeSuccessModal" class="pill-button pill-primary full-width">
+          تسجيل الدخول
+        </button>
+      </div>
+    </div>
+
+
+    <!-- Firebase must load BEFORE signOrlogin.js -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="signOrlogin.js"></script>
+  </body>
+</html>
