@@ -33,9 +33,7 @@ The system combines traditional NLP (lexicon-based analysis) with a fine-tuned A
 
 ![Achievements Unlocked](screenshots/06-achievements-unlocked.jpg)
 
-### Data Collection / User Feedback
 
-![User Feedback Survey Results](screenshots/07-user-feedback-survey-results.jpg)
 
 ⸻
 
