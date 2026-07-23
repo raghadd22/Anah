@@ -81,7 +81,7 @@ Anah uses a dual emotion detection pipeline:
    •	Strips diacritics, normalizes words, detects emotion-trigger words
    •	Uses fallback rules for common emotional expressions
 
-2. Machine Learning Model (Fine-Tuned MARBERTv2){future work}
+2. Machine Learning Model (Fine-Tuned MARBERTv2)
    •	MARBERTv2 trained on 6 emotion classes:
    Calm, Happy, Sad, Angry, Stressed, Tired
    •	Dataset composed of:
